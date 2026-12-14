@@ -436,7 +436,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const description = obra.querySelector(".textDescription");
       const title = description?.querySelector("h3");
 
-      if (!description || !title) {
+      // Sin texto para desplegar, no hay "+"
+      if (!description || !title || !description.querySelector("p:not(.date)")) {
         return;
       }
 

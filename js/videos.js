@@ -2,11 +2,12 @@
 // VIDEOS
 // Para sumar un video: copiá una línea de VIDEOS y cambiá los datos.
 // `youtube` acepta la URL completa o solo el ID.
+// Si `desc_es` / `desc_en` quedan en "", la ventana sale sin "+".
 // =========================================================
 
 const VIDEOS = [
-  { youtube: "https://youtu.be/FMSG77JJQsQ?si=CaO1VEGF0CWkj5LX", titulo_es: "Por la violencia con que le abrimos las braguetas a la vida (2026)", titulo_en: "Por la violencia con que le abrimos las braguetas a la vida (2026)", desc_es: "Descripción corta del primer video.", desc_en: "Short description of the first video." },
-  { youtube: "https://www.youtube.com/watch?v=lVVvUtrM15E", titulo_es: "O.R.C.A - 2026 - Pepo & Tom", titulo_en: "O.R.C.A - 2026 - Pepo & Tom", desc_es: "Descripción corta del segundo video.", desc_en: "Short description of the second video." },
+  { youtube: "https://youtu.be/FMSG77JJQsQ?si=CaO1VEGF0CWkj5LX", titulo_es: "Por la violencia con que le abrimos las braguetas a la vida (2026)", titulo_en: "Por la violencia con que le abrimos las braguetas a la vida (2026)", desc_es: "", desc_en: "" },
+  { youtube: "https://www.youtube.com/watch?v=lVVvUtrM15E", titulo_es: "O.R.C.A - 2026 - Pepo & Tom", titulo_en: "O.R.C.A - 2026 - Pepo & Tom", desc_es: "", desc_en: "" },
 ];
 
 // Devuelve el ID de 11 caracteres a partir de un ID o de una URL
@@ -75,7 +76,13 @@ function frenarVideo(ventana) {
       </div>`;
 
     ventana.querySelector("h3").textContent = video["titulo_" + idioma];
-    ventana.querySelector("p").textContent = video["desc_" + idioma];
+    const descripcion = video["desc_" + idioma];
+
+    if (descripcion) {
+      ventana.querySelector("p").textContent = descripcion;
+    } else {
+      ventana.querySelector("p").remove();
+    }
 
     const id = youtubeId(video.youtube);
 
