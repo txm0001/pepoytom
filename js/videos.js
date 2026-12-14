@@ -5,7 +5,7 @@
 // =========================================================
 
 const VIDEOS = [
-  { youtube: "VIDEO_ID_01", titulo_es: "Video de ejemplo 1", titulo_en: "Sample video 1", desc_es: "Descripción corta del primer video.", desc_en: "Short description of the first video." },
+  { youtube: "https://youtu.be/FMSG77JJQsQ?si=CaO1VEGF0CWkj5LX", titulo_es: "Por la violencia con que le abrimos las braguetas a la vida (2026)", titulo_en: "Por la violencia con que le abrimos las braguetas a la vida (2026)", desc_es: "Descripción corta del primer video.", desc_en: "Short description of the first video." },
   { youtube: "https://www.youtube.com/watch?v=VIDEO_ID_02", titulo_es: "Video de ejemplo 2", titulo_en: "Sample video 2", desc_es: "Descripción corta del segundo video.", desc_en: "Short description of the second video." },
 ];
 
