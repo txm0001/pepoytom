@@ -136,6 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "laboratoriosEmergentes",
       "residenciasEmergentes",
       "liveShowsEmergentes",
+      "videosEmergentes",
       "absoluteArchivesLab",
     ];
 
@@ -199,6 +200,11 @@ document.addEventListener("DOMContentLoaded", () => {
         iframe.src = "";
       }
     });
+
+    // Ventanas de la sección videos (ver js/videos.js)
+    document
+      .querySelectorAll("#videosEmergentes .ventanaEmergente")
+      .forEach(frenarVideo);
 
     // -----------------------------------------------------
     // Cerrar contenedores multimedia
@@ -390,11 +396,42 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =========================================================
-  // SYNOPSIS DE OBRAS
+  // VIDEOS (ventanas generadas por js/videos.js)
+  // =========================================================
+
+  const videosButton = document.getElementById("videos");
+
+  const videosContainer = document.getElementById("videosEmergentes");
+
+  const videos = [...document.querySelectorAll("#videosEmergentes .ventanaEmergente")];
+
+  if (videosButton) {
+    videosButton.addEventListener("click", () => {
+      showWindows(videos, videosContainer);
+      videos.forEach(cargarVideo);
+    });
+  }
+
+  videos.forEach((video) => {
+    const closeButton = video.querySelector(".close");
+
+    function closeVideo() {
+      frenarVideo(video);
+      hideWindow(video);
+    }
+
+    closeButton.addEventListener("click", closeVideo);
+    closeButton.addEventListener("touchstart", closeVideo);
+  });
+
+  // =========================================================
+  // SYNOPSIS DE OBRAS Y VIDEOS
   // =========================================================
 
   document
-    .querySelectorAll("#obrasEmergentes .ventanaEmergente")
+    .querySelectorAll(
+      "#obrasEmergentes .ventanaEmergente, #videosEmergentes .ventanaEmergente",
+    )
     .forEach((obra) => {
       const description = obra.querySelector(".textDescription");
       const title = description?.querySelector("h3");
@@ -416,6 +453,9 @@ document.addEventListener("DOMContentLoaded", () => {
       toggle.setAttribute("aria-label", "Mostrar sinopsis");
 
       title.insertAdjacentElement("afterend", toggle);
+
+      // Para que el drag de la ventana no se coma el tap en pantallas táctiles
+      toggle.addEventListener("touchstart", (event) => event.stopPropagation());
 
       toggle.addEventListener("click", (event) => {
         event.preventDefault();

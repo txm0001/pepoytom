@@ -496,7 +496,8 @@ footer .ref {
     text-align: justify;
 }
 
-#obrasEmergentes .ventanaEmergente .sinopsis {
+#obrasEmergentes .ventanaEmergente .sinopsis,
+#videosEmergentes .ventanaEmergente .sinopsis {
     max-height: 0;
     margin: 0;
     padding-top: 0;
@@ -506,7 +507,8 @@ footer .ref {
     font-weight: 400;
 }
 
-#obrasEmergentes .ventanaEmergente.synopsis-open .sinopsis {
+#obrasEmergentes .ventanaEmergente.synopsis-open .sinopsis,
+#videosEmergentes .ventanaEmergente.synopsis-open .sinopsis {
     max-height: 1000px;
 }
 
@@ -716,6 +718,44 @@ footer .ref {
 }
 
 
+
+/* Videos — dos columnas; cada fila nueva baja sola (--fila la pone videos.js) */
+#videosEmergentes .ventanaEmergente {
+    width: 30vw;
+    max-width: 30vw;
+    top: calc(10vh + var(--fila) * (17vw + 14rem));
+    left: 12vw;
+    z-index: 10;
+}
+
+#videosEmergentes .ventanaEmergente:nth-child(even) {
+    top: calc(22vh + var(--fila) * (17vw + 14rem));
+    left: 56vw;
+    animation-delay: 0.15s;
+}
+
+/* El margen de arriba deja la X afuera del video y sirve para arrastrar */
+.videoPlayer {
+    margin-top: 2.2rem;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+}
+
+.videoPlayer iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Mientras se arrastra, los iframes no se quedan con el mouse */
+#videosEmergentes:has(.ventanaEmergente[style*="cursor: grabbing"]) iframe {
+    pointer-events: none;
+}
+
+/* Girar el celular en pantalla completa no debe esconder la ventana */
+#videosEmergentes .ventanaEmergente:has(iframe:fullscreen) {
+    display: flex !important;
+}
 
 /* BIO PEPO Y BIO TOM */
 
@@ -1007,6 +1047,11 @@ p {
         max-width: none;
         box-shadow: none;
         overflow: auto;
+    }
+
+    #videosEmergentes .ventanaEmergente {
+        width: auto;
+        max-width: none;
     }
 
 }

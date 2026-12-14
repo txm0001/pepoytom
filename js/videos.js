@@ -1,0 +1,94 @@
+// =========================================================
+// VIDEOS
+// Para sumar un video: copiá una línea de VIDEOS y cambiá los datos.
+// `youtube` acepta la URL completa o solo el ID.
+// =========================================================
+
+const VIDEOS = [
+  { youtube: "VIDEO_ID_01", titulo_es: "Video de ejemplo 1", titulo_en: "Sample video 1", desc_es: "Descripción corta del primer video.", desc_en: "Short description of the first video." },
+  { youtube: "https://www.youtube.com/watch?v=VIDEO_ID_02", titulo_es: "Video de ejemplo 2", titulo_en: "Sample video 2", desc_es: "Descripción corta del segundo video.", desc_en: "Short description of the second video." },
+];
+
+// Devuelve el ID de 11 caracteres a partir de un ID o de una URL
+// (watch?v=, youtu.be/, embed/, shorts/, live/). Si no lo encuentra, null.
+function youtubeId(valor) {
+  const texto = valor.trim();
+  const match = texto.match(
+    /(?:^|[?&]v=|youtu\.be\/|\/(?:embed|shorts|live)\/)([\w-]{11})(?=$|[?&#/])/,
+  );
+
+  return match ? match[1] : null;
+}
+
+// Crea el reproductor (si no existe todavía)
+function cargarVideo(ventana) {
+  const player = ventana.querySelector(".videoPlayer");
+
+  if (!player || player.firstChild || !player.dataset.id) {
+    return;
+  }
+
+  const iframe = document.createElement("iframe");
+
+  iframe.title = ventana.querySelector("h3").textContent;
+  iframe.loading = "lazy";
+  iframe.allow =
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  iframe.allowFullscreen = true;
+  iframe.src = "https://www.youtube-nocookie.com/embed/" + player.dataset.id;
+
+  player.appendChild(iframe);
+}
+
+// Saca el iframe entero: el video frena y la próxima vez arranca de cero
+function frenarVideo(ventana) {
+  ventana.querySelector(".videoPlayer")?.replaceChildren();
+}
+
+// Genera las ventanas a partir de VIDEOS.
+// Corre antes que script.js (los dos con `defer`, en ese orden).
+(() => {
+  const contenedor = document.getElementById("videosEmergentes");
+
+  if (!contenedor) {
+    return;
+  }
+
+  const idioma = document.documentElement.lang.startsWith("en") ? "en" : "es";
+
+  // En mobile no hay menú: las ventanas se ven de entrada (como performance)
+  // y `loading="lazy"` demora cada reproductor hasta que te acercás.
+  const enMobile = window.matchMedia("(max-width: 480px)").matches;
+
+  VIDEOS.forEach((video, i) => {
+    const ventana = document.createElement("div");
+
+    ventana.className = "ventanaEmergente";
+    ventana.style.setProperty("--fila", Math.floor(i / 2));
+    ventana.innerHTML = `
+      <span class="close">&times;</span>
+      <div class="videoPlayer"></div>
+      <div class="textDescription">
+        <h3></h3>
+        <p></p>
+      </div>`;
+
+    ventana.querySelector("h3").textContent = video["titulo_" + idioma];
+    ventana.querySelector("p").textContent = video["desc_" + idioma];
+
+    const id = youtubeId(video.youtube);
+
+    if (id) {
+      ventana.querySelector(".videoPlayer").dataset.id = id;
+    } else {
+      console.warn("videos.js: no pude leer el ID de YouTube:", video.youtube);
+    }
+
+    contenedor.appendChild(ventana);
+
+    if (enMobile) {
+      cargarVideo(ventana);
+    }
+  });
+})();
