@@ -734,9 +734,22 @@ footer .ref {
     animation-delay: 0.15s;
 }
 
-/* El margen de arriba deja la X afuera del video y sirve para arrastrar */
+/* La X va al lado del título, para no tapar los controles de YouTube */
+#videosEmergentes .textDescription {
+    position: relative;
+}
+
+#videosEmergentes .close {
+    top: 0.3rem;
+    right: 0.6rem;
+    line-height: 1;
+}
+
+#videosEmergentes h3 {
+    padding-right: 2.5rem;
+}
+
 .videoPlayer {
-    margin-top: 2.2rem;
     aspect-ratio: 16 / 9;
     background-color: #000;
 }

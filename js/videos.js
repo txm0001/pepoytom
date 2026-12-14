@@ -67,9 +67,9 @@ function frenarVideo(ventana) {
     ventana.className = "ventanaEmergente";
     ventana.style.setProperty("--fila", Math.floor(i / 2));
     ventana.innerHTML = `
-      <span class="close">&times;</span>
       <div class="videoPlayer"></div>
       <div class="textDescription">
+        <span class="close">&times;</span>
         <h3></h3>
         <p></p>
       </div>`;
