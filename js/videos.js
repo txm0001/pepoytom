@@ -6,7 +6,7 @@
 
 const VIDEOS = [
   { youtube: "https://youtu.be/FMSG77JJQsQ?si=CaO1VEGF0CWkj5LX", titulo_es: "Por la violencia con que le abrimos las braguetas a la vida (2026)", titulo_en: "Por la violencia con que le abrimos las braguetas a la vida (2026)", desc_es: "Descripción corta del primer video.", desc_en: "Short description of the first video." },
-  { youtube: "https://www.youtube.com/watch?v=VIDEO_ID_02", titulo_es: "Video de ejemplo 2", titulo_en: "Sample video 2", desc_es: "Descripción corta del segundo video.", desc_en: "Short description of the second video." },
+  { youtube: "https://www.youtube.com/watch?v=lVVvUtrM15E", titulo_es: "O.R.C.A - 2026 - Pepo & Tom", titulo_en: "O.R.C.A - 2026 - Pepo & Tom", desc_es: "Descripción corta del segundo video.", desc_en: "Short description of the second video." },
 ];
 
 // Devuelve el ID de 11 caracteres a partir de un ID o de una URL
