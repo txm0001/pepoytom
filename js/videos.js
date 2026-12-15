@@ -12,6 +12,7 @@ const VIDEOS = [
   { youtube: "https://www.youtube.com/watch?v=c9AuQy1zwNQ", titulo_es: "Microeconomia x4 - 2026", titulo_en: "Microeconomia x4 - 2026", desc_es: "", desc_en: "" },
   { youtube: "https://www.youtube.com/watch?v=wxTb80-OZNw", titulo_es: "Sillas giratorias - 2026", titulo_en: "Sillas giratorias - 2026", desc_es: "", desc_en: "" },
   { youtube: "https://www.youtube.com/watch?v=Qo29KzEHJzk", titulo_es: "Emoushhonal indeminization - 2026", titulo_en: "Emoushhonal indeminization - 2026", desc_es: "", desc_en: "" },
+  { youtube: "https://www.youtube.com/watch?v=evuCMqLVm-0", titulo_es: "S-T (Reloj I & Reloj II) - 2026", titulo_en: "S-T (Reloj I & Reloj II) - 2026", desc_es: "", desc_en: "" },
 ];
 
 // Devuelve el ID de 11 caracteres a partir de un ID o de una URL
