@@ -10,6 +10,8 @@ const VIDEOS = [
   { youtube: "https://www.youtube.com/watch?v=lVVvUtrM15E", titulo_es: "O.R.C.A - 2026 - Pepo & Tom", titulo_en: "O.R.C.A - 2026 - Pepo & Tom", desc_es: "", desc_en: "" },
   { youtube: "https://www.youtube.com/watch?v=trj20kv4KUc", titulo_es: "Presentación Pepo & Tom CCBA 2026", titulo_en: "Presentación Pepo & Tom CCBA 2026", desc_es: "", desc_en: "" },
   { youtube: "https://www.youtube.com/watch?v=c9AuQy1zwNQ", titulo_es: "Microeconomia x4 Pepo & Tom", titulo_en: "Microeconomia x4 Pepo & Tom", desc_es: "", desc_en: "" },
+  { youtube: "https://www.youtube.com/watch?v=wxTb80-OZNw", titulo_es: "Sillas giratorias - 2026- Pepo & Tom", titulo_en: "Sillas giratorias - 2026- Pepo & Tom", desc_es: "", desc_en: "" },
+  { youtube: "https://www.youtube.com/watch?v=Qo29KzEHJzk", titulo_es: "Emoushhonal indeminization - 2026 - Pepo & Tom", titulo_en: "Emoushhonal indeminization - 2026 - Pepo & Tom", desc_es: "", desc_en: "" },
 ];
 
 // Devuelve el ID de 11 caracteres a partir de un ID o de una URL
